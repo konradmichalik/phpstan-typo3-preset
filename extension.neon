@@ -73,6 +73,8 @@ parameters:
 		-
 			function: 'json_decode()'
 			message: 'Pass JSON_THROW_ON_ERROR, otherwise a parse error is indistinguishable from the literal null'
+			allowIn:
+				- '*/Tests/*'
 			allowParamFlagsAnywhere:
 				-
 					position: 4
@@ -80,9 +82,13 @@ parameters:
 		-
 			function: 'time()'
 			message: 'Read the date aspect instead: $context->getPropertyFromAspect(''date'', ''timestamp'')'
+			allowIn:
+				- '*/Tests/*'
 		-
 			function: 'date()'
 			message: 'Pass a timestamp from the date aspect: $context->getPropertyFromAspect(''date'', ''timestamp'')'
+			allowIn:
+				- '*/Tests/*'
 			allowParamsAnywhereAnyValue:
 				-
 					position: 2
@@ -91,12 +97,16 @@ parameters:
 		-
 			method: 'DateTimeImmutable::__construct()'
 			message: 'Read the date aspect instead: $context->getPropertyFromAspect(''date'', ''full'')'
+			allowIn:
+				- '*/Tests/*'
 			allowParamsAnywhereAnyValue:
 				-
 					position: 1
 		-
 			method: 'DateTimeImmutable::__construct()'
 			message: 'Read the date aspect instead: $context->getPropertyFromAspect(''date'', ''full'')'
+			allowIn:
+				- '*/Tests/*'
 			disallowCaseInsensitiveParams:
 				-
 					position: 1

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Upgrade notes
+
+- **Tests are exempt from the clock and `json_decode()` rules.** `time()`, `date()`, `new DateTimeImmutable()` and `json_decode()` no longer report in files under a `Tests` directory. Remove the matching baseline entries for test files
+
 ## 0.7.0
 
 ### Upgrade notes

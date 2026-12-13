@@ -13,7 +13,7 @@ Guidance for coding agents working in this repository.
 
 ## Structure
 
-```
+```text
 extension.neon       Base preset, auto-included via phpstan/extension-installer
 phpstan.neon.dist    Manual entry point that includes the tool configs and extension.neon
 composer.json        Package metadata, extra.phpstan.includes, lint and test scripts
@@ -50,6 +50,7 @@ composer test:update       # rewrite tests/expected-errors.json from the current
 ## CI
 
 - `tests.yml` runs `composer validate --strict`, `composer lint` and `composer test` on PHP 8.2 to 8.6 with lowest and highest dependencies.
+- `docs-check.yml` runs the shared repo-docs check (check-docs and markdownlint) on pull requests and pushes to `main`.
 - `release.yml` runs on tag push and delegates to a reusable release workflow. GitHub generates the release notes from the merged pull requests, so keep `CHANGELOG.md` up to date by hand.
 
 ## Git workflow

@@ -11,6 +11,13 @@ This package provides a basic TYPO3 [PHPStan](https://phpstan.org/) configuratio
 > [!IMPORTANT]
 > This package is intended for use in my personal projects only. It is not designed for general use.
 
+## ✨ Features
+
+- One include for TYPO3 types, strict rules, deprecation rules, type coverage and cognitive complexity limits
+- Disallowed calls for debug output, system clock reads, `json_decode()` without `JSON_THROW_ON_ERROR`, `header()` and superglobals
+- Selected `ergebnis/phpstan-rules` in opt-in mode, so new releases do not enable rules silently
+- Unique exception codes through `konradmichalik/phpstan-exception-codes`
+
 ## 🔥 Installation
 
 [![Packagist](https://img.shields.io/packagist/v/konradmichalik/phpstan-typo3-preset?label=version&logo=packagist)](https://packagist.org/packages/konradmichalik/phpstan-typo3-preset)
@@ -20,13 +27,30 @@ This package provides a basic TYPO3 [PHPStan](https://phpstan.org/) configuratio
 composer require konradmichalik/phpstan-typo3-preset --dev
 ```
 
+Upgrade notes per version are in the [changelog](CHANGELOG.md).
+
+## 🚀 Quick start
+
+With [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) the preset is active right after the installation. Run `vendor/bin/phpstan analyse`; a method that calls `var_dump()` and `json_decode()` without the flag is reported like this:
+
+```text
+ ------ ----------------------------------------------------------------------
+  Line   ImportService.php
+ ------ ----------------------------------------------------------------------
+  14     Calling var_dump() is forbidden, Use logging instead or remove if it
+         was for debugging purposes.
+         🪪  disallowed.function
+  16     Calling json_decode() is forbidden, Pass JSON_THROW_ON_ERROR,
+         otherwise a parse error is indistinguishable from the literal null.
+         🪪  disallowed.function
+ ------ ----------------------------------------------------------------------
+```
+
 ## ⚡ Usage
 
-If you have the [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer)
-package installed, there's nothing more to do. The [base configuration](extension.neon)
-is automatically included.
+If you have the [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) package installed, there's nothing more to do. The [base configuration](extension.neon) is automatically included.
 
-### Manual Setup
+### Manual setup
 
 ```yaml
 # phpstan.neon
@@ -47,7 +71,7 @@ parameters:
     - .Build (?)
 ```
 
-## 🧰 Included Rule Sets
+### Included rule sets
 
 | Package | Configuration |
 |---------|---------------|
@@ -70,7 +94,7 @@ The preset disallows these calls in addition to the spaze lists:
 
 Inline ignores need a reason: `@phpstan-ignore <identifier> (reason)`. PHPStan reports ignores without one (`reportIgnoresWithoutComments`).
 
-### ergebnis/phpstan-rules
+#### ergebnis/phpstan-rules
 
 The preset runs [`ergebnis/phpstan-rules`](https://github.com/ergebnis/phpstan-rules) in opt-in mode (`allRules: false`), so new ergebnis releases do not enable rules silently.
 
@@ -99,7 +123,7 @@ parameters:
       enabled: true
 ```
 
-## 🛠️ Typical Overrides
+### Typical overrides
 
 Ignore a rule for a single file per identifier and path, and keep the reason next to it:
 
@@ -128,15 +152,11 @@ parameters:
   reportUnmatchedIgnoredErrors: false
 ```
 
-## 🔄 Upgrading
+## 🧑‍💻 Contributing
 
-See the [changelog](https://github.com/konradmichalik/phpstan-typo3-preset/blob/main/CHANGELOG.md) for upgrade notes per version.
+Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## 🧑‍💻 Development
-
-`composer test` analyses the fixture extension in `tests/Fixture` and compares the reported errors with `tests/expected-errors.json`. After a deliberate rule change, update the snapshot with `composer test:update` and review the diff.
-
-## 💛 Acknowledgements
+## 💎 Credits
 
 This project is partly based on the best practices of [tea](https://github.com/TYPO3BestPractices/tea) extension.
 

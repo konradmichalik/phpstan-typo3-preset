@@ -4,7 +4,7 @@ Thanks for considering a contribution to the TYPO3 PHPStan preset. This page lis
 
 ## Requirements
 
-- PHP 8.2 or higher
+- PHP 8.2 to 8.6
 - [Composer](https://getcomposer.org/)
 
 ## Preparation

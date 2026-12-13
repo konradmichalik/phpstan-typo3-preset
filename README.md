@@ -13,10 +13,10 @@ This package provides a basic TYPO3 [PHPStan](https://phpstan.org/) configuratio
 
 ## ✨ Features
 
-- One include for TYPO3 types, strict rules, deprecation rules, type coverage and cognitive complexity limits
-- Disallowed calls for debug output, system clock reads, `json_decode()` without `JSON_THROW_ON_ERROR`, `header()` and superglobals
-- Selected `ergebnis/phpstan-rules` in opt-in mode, so new releases do not enable rules silently
-- Unique exception codes through `konradmichalik/phpstan-exception-codes`
+- **TYPO3 rule sets**: TYPO3 types, strict rules, deprecation rules, type coverage and cognitive complexity limits in one preset
+- **Disallowed calls**: debug output, system clock reads, `json_decode()` without `JSON_THROW_ON_ERROR` and `header()` on top of the spaze lists, plus the superglobals
+- **ergebnis rules in opt-in mode**: new releases do not enable rules silently
+- **Exception codes**: unique codes through `konradmichalik/phpstan-exception-codes`
 
 ## 🔥 Installation
 
@@ -27,13 +27,14 @@ This package provides a basic TYPO3 [PHPStan](https://phpstan.org/) configuratio
 composer require konradmichalik/phpstan-typo3-preset --dev
 ```
 
-Upgrade notes per version are in the [changelog](CHANGELOG.md).
+Upgrade notes per version are in the [changelog](https://github.com/konradmichalik/phpstan-typo3-preset/blob/main/CHANGELOG.md).
 
 ## 🚀 Quick start
 
-With [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) the preset is active right after the installation. Run `vendor/bin/phpstan analyse`; a method that calls `var_dump()` and `json_decode()` without the flag is reported like this:
+With [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) the preset is active right after the installation; PHPStan still needs a level and the paths to analyse. A method that calls `var_dump()` and `json_decode()` without the flag is reported like this:
 
 ```text
+$ vendor/bin/phpstan analyse --level 8 Classes
  ------ ----------------------------------------------------------------------
   Line   ImportService.php
  ------ ----------------------------------------------------------------------
@@ -48,9 +49,9 @@ With [`phpstan/extension-installer`](https://github.com/phpstan/extension-instal
 
 ## ⚡ Usage
 
-If you have the [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) package installed, there's nothing more to do. The [base configuration](extension.neon) is automatically included.
-
 ### Manual setup
+
+Without `phpstan/extension-installer`, include the preset yourself. With the installer, the [base configuration](extension.neon) is included automatically.
 
 ```yaml
 # phpstan.neon

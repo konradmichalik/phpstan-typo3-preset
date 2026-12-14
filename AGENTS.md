@@ -13,13 +13,14 @@ Guidance for coding agents working in this repository.
 
 ## Structure
 
-```
+```text
 extension.neon       Base preset, auto-included via phpstan/extension-installer
 phpstan.neon.dist    Manual entry point that includes the tool configs and extension.neon
 composer.json        Package metadata, extra.phpstan.includes, lint and test scripts
 CHANGELOG.md         Release notes with upgrade notes per version
 tests/               Smoke test: fixtures analysed with the preset, compared against expected-errors.json
-.github/workflows/   Tests workflow and release workflow (reusable workflow from konradmichalik/reusable-github-actions)
+.github/workflows/   Tests, documentation check and release workflows (reusable workflows from konradmichalik/reusable-github-actions)
+CONTRIBUTING.md      Contributor commands and pull request rules
 ```
 
 - `extension.neon` holds the rules: type coverage thresholds, cognitive complexity limits, strict rules, the type-perfect rules bundled in type-coverage, ergebnis rules in opt-in mode (`allRules: false`) and the disallowed calls (`var_dump()`, `dump()`, `dd()`, `header()`, `$_GET`, `$_POST`, `$_REQUEST`, `$_COOKIE`, system clock reads such as `time()` and `new DateTimeImmutable()`, `json_decode()` without `JSON_THROW_ON_ERROR`, and similar). The clock and `json_decode()` rules exempt files under a `Tests` directory through `allowIn`. `reportIgnoresWithoutComments` is enabled, so every inline `@phpstan-ignore` needs a reason.
@@ -50,6 +51,7 @@ composer test:update       # rewrite tests/expected-errors.json from the current
 ## CI
 
 - `tests.yml` runs `composer validate --strict`, `composer lint` and `composer test` on PHP 8.2 to 8.6 with lowest and highest dependencies.
+- `docs-check.yml` runs the shared repo-docs check (check-docs and markdownlint) on pull requests and pushes to `main`.
 - `release.yml` runs on tag push and delegates to a reusable release workflow. GitHub generates the release notes from the merged pull requests, so keep `CHANGELOG.md` up to date by hand.
 
 ## Git workflow

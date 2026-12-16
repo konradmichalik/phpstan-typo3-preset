@@ -153,6 +153,16 @@ parameters:
   reportUnmatchedIgnoredErrors: false
 ```
 
+### Optional: dead code
+
+Dead code detection is not part of the preset. It needs the whole project in scope and reports the public API of packages as unused, so it only fits site packages and extensions without a public API. Add [`konradmichalik/phpstan-typo3-dead-code`](https://github.com/konradmichalik/phpstan-typo3-dead-code) where it applies:
+
+```bash
+composer require --dev konradmichalik/phpstan-typo3-dead-code
+```
+
+With `phpstan/extension-installer` it is included automatically. Add `Configuration` and the `ext_*.php` files to `parameters.paths`, so the detector sees the entry points registered there.
+
 ## 🧑‍💻 Contributing
 
 Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).

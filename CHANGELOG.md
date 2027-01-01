@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Upgrade notes
+
+- **PHP 8.2 is no longer supported.** The preset requires PHP 8.3 or higher
+
 ## 0.7.1
 
 ### Upgrade notes

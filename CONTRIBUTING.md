@@ -4,7 +4,7 @@ Thanks for considering a contribution to the TYPO3 PHPStan preset. This page lis
 
 ## Requirements
 
-- PHP 8.2 to 8.6
+- PHP 8.3 to 8.6
 - [Composer](https://getcomposer.org/)
 
 ## Preparation
@@ -38,6 +38,6 @@ composer test:update   # after a deliberate rule change: rewrite the snapshot, t
 1. Add upgrade notes for a behaviour change to `CHANGELOG.md`.
 1. Open the pull request against `main`.
 
-GitHub Actions runs `composer validate --strict`, `composer lint` and `composer test` on PHP 8.2 to 8.6 with lowest and highest dependencies, plus the documentation check.
+GitHub Actions runs `composer validate --strict`, `composer lint` and `composer test` on PHP 8.3 to 8.6 with lowest and highest dependencies, plus the documentation check.
 
 When behaviour changes, update the affected documentation in the same pull request.
